@@ -8,7 +8,7 @@ export const generateStaticParams = brandParams;
 
 export async function generateMetadata({ params }: BrandParams): Promise<Metadata> {
   const brand = await resolveBrand(params);
-  return pageMeta({ brand, title: "Privacy", description: `Draft privacy information for ${brand.name}.`, path: `${brand.path}/privacy/` });
+  return pageMeta({ brand, title: "Privacy", description: `How ${brand.name} handles contact messages, display preferences, and requests about personal information.`, path: `${brand.path}/privacy/` });
 }
 
 export default async function Page({ params }: BrandParams) {
