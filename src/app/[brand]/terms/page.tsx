@@ -8,7 +8,7 @@ export const generateStaticParams = brandParams;
 
 export async function generateMetadata({ params }: BrandParams): Promise<Metadata> {
   const brand = await resolveBrand(params);
-  return pageMeta({ brand, title: "Terms", description: `Draft terms for ${brand.name}.`, path: `${brand.path}/terms/` });
+  return pageMeta({ brand, title: "Terms", description: `Terms for using ${brand.name} and its public website.`, path: `${brand.path}/terms/` });
 }
 
 export default async function Page({ params }: BrandParams) {

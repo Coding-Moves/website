@@ -2,6 +2,7 @@ import Link from "next/link";
 import { href, type Brand } from "@/data/brands";
 import type { Project } from "@/data/projects";
 import { repositoryByName } from "@/data/repositories";
+import { SITE_URL } from "@/data/site";
 import BrandShell from "@/components/BrandShell";
 import HeroCard from "@/components/HeroCard";
 import SubBrandLink from "@/components/SubBrandLink";
@@ -15,6 +16,21 @@ export default function ProjectView({ brand, project: p }: { brand: Brand; proje
   const repository = p.repositoryName ? repositoryByName(p.repositoryName) : undefined;
   const contactPath = href(brand, "/contact/");
   const contactHref = p.contactTopic ? `${contactPath}?topic=${encodeURIComponent(p.contactTopic)}` : contactPath;
+  const breadcrumbItems = [
+    { name: "Coding Moves", path: "/" },
+    ...(brand.id === "main" ? [] : [{ name: brand.name, path: href(brand, "/") }]),
+    { name: p.name, path: href(brand, `/${p.slug}/`) },
+  ];
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: new URL(item.path, SITE_URL).toString(),
+    })),
+  };
   return (
     <BrandShell brand={brand} page="project">
       <section className="hero">
@@ -144,6 +160,11 @@ export default function ProjectView({ brand, project: p }: { brand: Brand; proje
         brand={brand}
         title={isService ? "Is this what you need?" : "Interested in this?"}
         text={isService ? "Tell us about your business and we'll suggest where to start." : undefined}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
       />
     </BrandShell>
   );
