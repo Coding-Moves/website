@@ -235,6 +235,8 @@ export const BRANDS: Brand[] = [
         "What you use today (paper, Excel, an old app…)",
         "What you want to be easier",
         "When you need it by, if you have a date",
+        "For a university or LMS integration: the institution, portal, requested capability, and whether you have authorised access",
+        "Never send passwords, student IDs, cookies, API keys, or other private credentials",
       ],
     },
     terms: [
