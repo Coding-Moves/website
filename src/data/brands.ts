@@ -221,16 +221,22 @@ export const BRANDS: Brand[] = [
         "Business / management system",
         "Website or web app",
         "AI or automation",
+        "University / LMS integration",
         "API / backend work",
         "Fix or improve existing software",
         "Not sure yet",
       ],
-      queryTopics: { fix: "Fix or improve existing software" },
+      queryTopics: {
+        fix: "Fix or improve existing software",
+        "university-plugin": "University / LMS integration",
+      },
       helpful: [
         "What your business does",
         "What you use today (paper, Excel, an old app…)",
         "What you want to be easier",
         "When you need it by, if you have a date",
+        "For a university or LMS integration: the institution, portal, requested capability, and whether you have authorised access",
+        "Never send passwords, student IDs, cookies, API keys, or other private credentials",
       ],
     },
     terms: [
