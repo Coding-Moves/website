@@ -221,11 +221,15 @@ export const BRANDS: Brand[] = [
         "Business / management system",
         "Website or web app",
         "AI or automation",
+        "University / LMS integration",
         "API / backend work",
         "Fix or improve existing software",
         "Not sure yet",
       ],
-      queryTopics: { fix: "Fix or improve existing software" },
+      queryTopics: {
+        fix: "Fix or improve existing software",
+        "university-plugin": "University / LMS integration",
+      },
       helpful: [
         "What your business does",
         "What you use today (paper, Excel, an old app…)",
